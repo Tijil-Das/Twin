@@ -1,88 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms of Service — Twin</title>
-  <meta name="description" content="Terms of Service for Twin — a free, open-source Google Drive sync client licensed under the MIT License.">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — Twin</title>
+<meta name="description" content="Terms of Service for Twin — a free, open-source Google Drive sync client licensed under the MIT License.">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171a45;--blue:#2b46e8;--sun:#ffc83d;--coral:#ff7a59;--mint:#8fe3c0;--bg:#fff;--fg:#171a45;--soft:#565a7e;--tint:#f0f3ff;--line:#dce1f5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111335;--fg:#f2f3ff;--soft:#b6b9da;--tint:#1a1d47;--line:#2f336a;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.65 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:800}
+h2{font-size:clamp(1.45rem,2.6vw,1.9rem);font-weight:800;margin-bottom:12px}
+a{color:inherit}
+.container{width:min(1140px,100% - 40px);margin-inline:auto}
+.narrow{width:min(820px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;border:2px solid transparent;font:700 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.sun{background:var(--sun);color:var(--ink)}.sun:hover{background:#ffd66b}
+
+.header{position:sticky;top:0;z-index:9;background:var(--blue);color:#fff;border-bottom:1px solid #ffffff33}
+.header .container{display:flex;align-items:center;gap:28px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.5rem 'Bricolage Grotesque',sans-serif;text-decoration:none}
+.mark{display:grid;place-items:center;width:36px;height:36px;color:var(--blue);font-weight:800}
+.mark img{width:32px;height:32px}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.header .btn{padding:8px 16px}
+
+.hero{background:var(--blue);color:#fff;padding:clamp(44px,6vw,76px) 0}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;text-decoration:none;color:#dbe0ff;margin-bottom:22px}
+.back:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--mint);color:var(--ink);font:700 .85rem Figtree,sans-serif;margin-bottom:14px}
+.hero .meta{font-size:1rem;margin-top:14px;color:#dbe0ff}
+
+.legal{padding:clamp(48px,7vw,84px) 0}
+.callout{background:var(--tint);border:2px solid var(--blue);border-radius:18px;padding:24px 28px;margin-bottom:44px}
+.callout strong{color:var(--fg)}
+.legal-section{padding:28px 0;border-top:1.5px solid var(--line)}
+.legal-section:first-of-type{border-top:none;padding-top:0}
+.legal-section p{color:var(--soft);margin-bottom:14px}
+.legal-section p:last-child{margin-bottom:0}
+.legal-section ul{padding-left:22px;color:var(--soft);display:grid;gap:10px;margin-top:10px}
+.legal-section li strong{color:var(--fg)}
+.legal-section a{color:var(--blue);font-weight:600;text-underline-offset:4px}
+@media(prefers-color-scheme:dark){.legal-section a{color:var(--sun)}}
+.code-block{background:var(--tint);border:1.5px solid var(--line);border-radius:14px;padding:20px 24px;font:400 .92rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg);white-space:pre-wrap;overflow-x:auto;margin-top:14px}
+
+footer{background:var(--ink);color:#fff;padding:36px 0}
+footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
+footer nav{margin:0;flex-wrap:wrap;gap:20px}
+footer nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;font-weight:700}
+
+@media(max-width:860px){
+ .header nav{display:none}.header .btn{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <header class="header">
-    <div class="container header-inner">
-      <div class="brand-group">
-        <a href="index.html" class="brand">
-          <div class="brand-icon">
-            <img src="assets/icon.svg" alt="Twin Logo">
-          </div>
-          <span class="brand-name">Twin</span>
-        </a>
-        <span class="version-pill app-version-tag">v1.1.0</span>
-      </div>
+<header class="header">
+ <div class="container">
+  <a href="index.html" class="brand"><span class="mark"><img src="assets/icon.svg" alt="" onerror="this.replaceWith('T')"></span>Twin</a>
+  <nav aria-label="Main">
+   <a href="index.html#features">Features</a>
+   <a href="index.html#comparison">Comparison</a>
+   <a href="index.html#contribute">GitHub</a>
+   <a href="index.html#download">Download</a>
+  </nav>
+  <a href="https://github.com/Tijil-Das/Twin/releases/download/v1.2.4/Twin_1.2.4_x64-setup.exe" download="Twin_1.2.4_x64-setup.exe" class="btn sun download-trigger" data-type="exe"><span class="btn-download-text" data-btn-type="nav">Download v1.2.4</span></a>
+ </div>
+</header>
 
-      <nav>
-        <ul class="nav-links">
-          <li><a href="index.html#features" class="nav-link">Features</a></li>
-          <li><a href="index.html#comparison" class="nav-link">Comparison</a></li>
-          <li><a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a></li>
-          <li><a href="index.html#download" class="nav-link">Download</a></li>
-        </ul>
-      </nav>
+<main>
+ <div class="hero">
+  <div class="narrow">
+   <a href="index.html" class="back">← Back to Home</a>
+   <div><span class="badge">Legal</span></div>
+   <h1>Terms of Service</h1>
+   <p class="meta">Effective Date: November 3, 2026 · Open Source &amp; MIT Licensed</p>
+  </div>
+ </div>
 
-      <div class="header-cta">
-        <a href="index.html#download" class="btn btn-primary">
-          <span class="btn-download-text" data-btn-type="nav">Download v1.1.0</span>
-        </a>
-      </div>
-    </div>
-  </header>
+ <div class="legal">
+  <div class="narrow">
+   <div class="callout">
+    <p><strong>Summary:</strong> Twin is distributed as free and open-source software under the permissive MIT License. You are free to use, modify, and distribute it. The software is provided "as is", without warranty of any kind.</p>
+   </div>
 
-  <!-- Terms of Service Content -->
-  <main class="legal-page">
-    <div class="container container-narrow">
-      <div class="back-link-wrap">
-        <a href="index.html" class="back-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Home</span>
-        </a>
-      </div>
+   <section class="legal-section">
+    <h2>1. Agreement to Terms</h2>
+    <p>By downloading, installing, compiling, or using Twin ("the Application"), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, do not install or use the Application.</p>
+   </section>
 
-      <div class="legal-header">
-        <span class="legal-badge">Legal</span>
-        <h1 class="legal-title">Terms of Service</h1>
-        <p class="legal-meta">Effective Date: November 3, 2026 · Open Source &amp; MIT Licensed</p>
-      </div>
-
-      <div class="legal-content">
-        <div class="legal-callout">
-          <p>
-            <strong>Summary:</strong> Twin is distributed as free and open-source software under the permissive MIT License. You are free to use, modify, and distribute it. The software is provided "as is", without warranty of any kind.
-          </p>
-        </div>
-
-        <section class="legal-section">
-          <h2>1. Agreement to Terms</h2>
-          <p>
-            By downloading, installing, compiling, or using Twin ("the Application"), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, do not install or use the Application.
-          </p>
-        </section>
-
-        <section class="legal-section">
-          <h2>2. Open Source License (MIT)</h2>
-          <p>
-            Twin is free and open-source software authored by Tijil Das and contributors, licensed under the terms of the MIT License:
-          </p>
-          <div class="legal-code-block">Copyright (c) 2026 Tijil Das
+   <section class="legal-section">
+    <h2>2. Open Source License (MIT)</h2>
+    <p>Twin is free and open-source software authored by Tijil Das and contributors, licensed under the terms of the MIT License:</p>
+    <div class="code-block">Copyright (c) 2026 Tijil Das
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -93,84 +117,65 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.</div>
-        </section>
+   </section>
 
-        <section class="legal-section">
-          <h2>3. Third-Party Services (Google Drive)</h2>
-          <p>
-            Twin interacts with the Google Drive API to synchronize files on your behalf. By using Twin with your Google account, you acknowledge that:
-          </p>
-          <ul>
-            <li>Twin is an independent, community-developed application and is <strong>not affiliated with, endorsed by, or sponsored by Google LLC</strong>.</li>
-            <li>Your use of Google Drive remains subject to Google's Terms of Service and Privacy Policy.</li>
-            <li>You are solely responsible for having a valid Google account with sufficient cloud storage capacity.</li>
-          </ul>
-        </section>
+   <section class="legal-section">
+    <h2>3. Third-Party Services (Google Drive)</h2>
+    <p>Twin interacts with the Google Drive API to synchronize files on your behalf. By using Twin with your Google account, you acknowledge that:</p>
+    <ul>
+     <li>Twin is an independent, community-developed application and is <strong>not affiliated with, endorsed by, or sponsored by Google LLC</strong>.</li>
+     <li>Your use of Google Drive remains subject to Google's Terms of Service and Privacy Policy.</li>
+     <li>You are solely responsible for having a valid Google account with sufficient cloud storage capacity.</li>
+    </ul>
+   </section>
 
-        <section class="legal-section">
-          <h2>4. Acceptable Use &amp; User Responsibilities</h2>
-          <p>
-            You agree to use Twin solely in compliance with applicable local and international laws. You are solely responsible for:
-          </p>
-          <ul>
-            <li>The content of the files you synchronize using Twin.</li>
-            <li>Ensuring that you maintain regular, independent backups of your important files and data.</li>
-            <li>Securing the computer and Windows user account on which Twin runs.</li>
-          </ul>
-        </section>
+   <section class="legal-section">
+    <h2>4. Acceptable Use &amp; User Responsibilities</h2>
+    <p>You agree to use Twin solely in compliance with applicable local and international laws. You are solely responsible for:</p>
+    <ul>
+     <li>The content of the files you synchronize using Twin.</li>
+     <li>Ensuring that you maintain regular, independent backups of your important files and data.</li>
+     <li>Securing the computer and Windows user account on which Twin runs.</li>
+    </ul>
+   </section>
 
-        <section class="legal-section">
-          <h2>5. Disclaimer of Warranty</h2>
-          <p>
-            THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-          </p>
-        </section>
+   <section class="legal-section">
+    <h2>5. Disclaimer of Warranty</h2>
+    <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+   </section>
 
-        <section class="legal-section">
-          <h2>6. Limitation of Liability</h2>
-          <p>
-            To the maximum extent permitted by applicable law, neither the author nor any open-source contributors shall be liable for any direct, indirect, incidental, special, consequential, or punitive damages—including data loss, file corruption, sync interruptions, or hardware wear—resulting from your use or inability to use the Application.
-          </p>
-        </section>
+   <section class="legal-section">
+    <h2>6. Limitation of Liability</h2>
+    <p>To the maximum extent permitted by applicable law, neither the author nor any open-source contributors shall be liable for any direct, indirect, incidental, special, consequential, or punitive damages—including data loss, file corruption, sync interruptions, or hardware wear—resulting from your use or inability to use the Application.</p>
+   </section>
 
-        <section class="legal-section">
-          <h2>7. Changes to the Software &amp; Terms</h2>
-          <p>
-            As an open-source project, Twin evolves continuously through public releases. We reserve the right to update these terms to reflect changes in software architecture or legal requirements. Updates will be reflected in the public repository at <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">github.com/Tijil-Das/Twin</a>.
-          </p>
-        </section>
+   <section class="legal-section">
+    <h2>7. Changes to the Software &amp; Terms</h2>
+    <p>As an open-source project, Twin evolves continuously through public releases. We reserve the right to update these terms to reflect changes in software architecture or legal requirements. Updates will be reflected in the public repository at <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer">github.com/Tijil-Das/Twin</a>.</p>
+   </section>
 
-        <section class="legal-section">
-          <h2>8. Community Contributions &amp; Inquiries</h2>
-          <p>
-            Questions, bug reports, and contributions are welcomed via GitHub:
-          </p>
-          <p>
-            GitHub Repository: <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 500;">https://github.com/Tijil-Das/Twin</a>
-          </p>
-        </section>
-      </div>
-    </div>
-  </main>
+   <section class="legal-section">
+    <h2>8. Community Contributions &amp; Inquiries</h2>
+    <p>Questions, bug reports, and contributions are welcomed via GitHub:</p>
+    <p>GitHub Repository: <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer">https://github.com/Tijil-Das/Twin</a></p>
+   </section>
+  </div>
+ </div>
+</main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/icon.svg" width="20" height="20" alt="Twin Logo">
-        <span>Twin · Lightweight Google Drive Sync</span>
-      </div>
+<footer>
+ <div class="container">
+  <span>Twin, lightweight Google Drive sync</span>
+  <nav aria-label="Footer">
+   <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer">GitHub</a>
+   <a href="https://github.com/Tijil-Das/Twin/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+   <a href="privacy.html">Privacy Policy</a>
+   <a href="terms.html" aria-current="page">Terms of Service</a>
+   <a href="https://github.com/Tijil-Das/Twin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+  </nav>
+ </div>
+</footer>
 
-      <div class="footer-links">
-        <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-        <a href="https://github.com/Tijil-Das/Twin/releases" target="_blank" rel="noopener noreferrer" class="footer-link">Releases</a>
-        <a href="privacy.html" class="footer-link">Privacy Policy</a>
-        <a href="terms.html" class="footer-link" style="color: #FFFFFF;">Terms of Service</a>
-        <a href="https://github.com/Tijil-Das/Twin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="footer-link">MIT License</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

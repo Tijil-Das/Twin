@@ -1,162 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Twin</title>
-  <meta name="description" content="Privacy Policy for Twin — a free, open-source Google Drive sync client. Zero telemetry, zero tracking, and local-only credential storage.">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Twin</title>
+<meta name="description" content="Privacy Policy for Twin — a free, open-source Google Drive sync client. Zero telemetry, zero tracking, and local-only credential storage.">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171a45;--blue:#2b46e8;--sun:#ffc83d;--coral:#ff7a59;--mint:#8fe3c0;--bg:#fff;--fg:#171a45;--soft:#565a7e;--tint:#f0f3ff;--line:#dce1f5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111335;--fg:#f2f3ff;--soft:#b6b9da;--tint:#1a1d47;--line:#2f336a;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.65 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:800}
+h2{font-size:clamp(1.45rem,2.6vw,1.9rem);font-weight:800;margin-bottom:12px}
+a{color:inherit}
+.container{width:min(1140px,100% - 40px);margin-inline:auto}
+.narrow{width:min(820px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;border:2px solid transparent;font:700 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.sun{background:var(--sun);color:var(--ink)}.sun:hover{background:#ffd66b}
+
+.header{position:sticky;top:0;z-index:9;background:var(--blue);color:#fff;border-bottom:1px solid #ffffff33}
+.header .container{display:flex;align-items:center;gap:28px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.5rem 'Bricolage Grotesque',sans-serif;text-decoration:none}
+.mark{display:grid;place-items:center;width:36px;height:36px;color:var(--blue);font-weight:800}
+.mark img{width:32px;height:32px}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.header .btn{padding:8px 16px}
+
+.hero{background:var(--blue);color:#fff;padding:clamp(44px,6vw,76px) 0}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;text-decoration:none;color:#dbe0ff;margin-bottom:22px}
+.back:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--mint);color:var(--ink);font:700 .85rem Figtree,sans-serif;margin-bottom:14px}
+.hero .meta{font-size:1rem;margin-top:14px;color:#dbe0ff}
+
+.legal{padding:clamp(48px,7vw,84px) 0}
+.callout{background:var(--tint);border:2px solid var(--blue);border-radius:18px;padding:24px 28px;margin-bottom:44px}
+.callout strong{color:var(--fg)}
+.legal-section{padding:28px 0;border-top:1.5px solid var(--line)}
+.legal-section:first-of-type{border-top:none;padding-top:0}
+.legal-section p{color:var(--soft);margin-bottom:14px}
+.legal-section p:last-child{margin-bottom:0}
+.legal-section ul{padding-left:22px;color:var(--soft);display:grid;gap:10px;margin-top:10px}
+.legal-section li strong{color:var(--fg)}
+.legal-section a{color:var(--blue);font-weight:600;text-underline-offset:4px}
+@media(prefers-color-scheme:dark){.legal-section a{color:var(--sun)}}
+code{background:var(--tint);color:var(--fg);padding:2px 7px;border-radius:6px;font-size:.92em}
+
+footer{background:var(--ink);color:#fff;padding:36px 0}
+footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
+footer nav{margin:0;flex-wrap:wrap;gap:20px}
+footer nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;font-weight:700}
+
+@media(max-width:860px){
+ .header nav{display:none}.header .btn{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <header class="header">
-    <div class="container header-inner">
-      <div class="brand-group">
-        <a href="index.html" class="brand">
-          <div class="brand-icon">
-            <img src="assets/icon.svg" alt="Twin Logo">
-          </div>
-          <span class="brand-name">Twin</span>
-        </a>
-        <span class="version-pill app-version-tag">v1.1.0</span>
-      </div>
+<header class="header">
+ <div class="container">
+  <a href="index.html" class="brand"><span class="mark"><img src="assets/icon.svg" alt="" onerror="this.replaceWith('T')"></span>Twin</a>
+  <nav aria-label="Main">
+   <a href="index.html#features">Features</a>
+   <a href="index.html#comparison">Comparison</a>
+   <a href="index.html#contribute">GitHub</a>
+   <a href="index.html#download">Download</a>
+  </nav>
+  <a href="https://github.com/Tijil-Das/Twin/releases/download/v1.2.4/Twin_1.2.4_x64-setup.exe" download="Twin_1.2.4_x64-setup.exe" class="btn sun download-trigger" data-type="exe"><span class="btn-download-text" data-btn-type="nav">Download v1.2.4</span></a>
+ </div>
+</header>
 
-      <nav>
-        <ul class="nav-links">
-          <li><a href="index.html#features" class="nav-link">Features</a></li>
-          <li><a href="index.html#comparison" class="nav-link">Comparison</a></li>
-          <li><a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a></li>
-          <li><a href="index.html#download" class="nav-link">Download</a></li>
-        </ul>
-      </nav>
+<main>
+ <div class="hero">
+  <div class="narrow">
+   <a href="index.html" class="back">← Back to Home</a>
+   <div><span class="badge">Legal</span></div>
+   <h1>Privacy Policy</h1>
+   <p class="meta">Effective Date: November 3, 2026 · Open Source &amp; MIT Licensed</p>
+  </div>
+ </div>
 
-      <div class="header-cta">
-        <a href="index.html#download" class="btn btn-primary">
-          <span class="btn-download-text" data-btn-type="nav">Download v1.1.0</span>
-        </a>
-      </div>
-    </div>
-  </header>
+ <div class="legal">
+  <div class="narrow">
+   <div class="callout">
+    <p><strong>Summary:</strong> Twin is a 100% free, open-source desktop client. We operate zero intermediary servers, collect zero telemetry, employ zero analytics or trackers, and never sell, share, or store your personal data.</p>
+   </div>
 
-  <!-- Privacy Policy Content -->
-  <main class="legal-page">
-    <div class="container container-narrow">
-      <div class="back-link-wrap">
-        <a href="index.html" class="back-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Home</span>
-        </a>
-      </div>
+   <section class="legal-section">
+    <h2>1. Introduction &amp; Architecture</h2>
+    <p>Twin ("the Application") is an open-source Windows desktop client for Google Drive, created by Tijil Das. Twin operates solely as a local tool on your computer. All processing, hashing, chunking, and file synchronization happen directly on your local device.</p>
+   </section>
 
-      <div class="legal-header">
-        <span class="legal-badge">Legal</span>
-        <h1 class="legal-title">Privacy Policy</h1>
-        <p class="legal-meta">Effective Date: November 3, 2026 · Open Source &amp; MIT Licensed</p>
-      </div>
+   <section class="legal-section">
+    <h2>2. How Your Google Data Is Handled</h2>
+    <p>When you connect Twin to your Google Drive account, the Application interacts directly with Google APIs:</p>
+    <ul>
+     <li><strong>Direct Communication:</strong> All data transmissions occur strictly between your computer and Google's official endpoints (<code>googleapis.com</code>). Twin has no back-end server, relay proxy, or cloud database.</li>
+     <li><strong>OAuth 2.0 PKCE Authentication:</strong> Sign-in uses standard OAuth 2.0 with Proof Key for Code Exchange (PKCE) over a temporary local loopback server. Twin never sees or handles your Google password.</li>
+     <li><strong>Encrypted Local Storage:</strong> OAuth access tokens and refresh tokens are encrypted using Windows Credential Manager (<code>wincred</code>) on your local machine. They are never transmitted to third parties or remote servers.</li>
+     <li><strong>File Content:</strong> Your files, filenames, folder hierarchies, and revision histories are accessed solely to execute the sync operations you configure.</li>
+    </ul>
+   </section>
 
-      <div class="legal-content">
-        <div class="legal-callout">
-          <p>
-            <strong>Summary:</strong> Twin is a 100% free, open-source desktop client. We operate zero intermediary servers, collect zero telemetry, employ zero analytics or trackers, and never sell, share, or store your personal data.
-          </p>
-        </div>
+   <section class="legal-section">
+    <h2>3. Zero Telemetry &amp; Zero Tracking</h2>
+    <p>Twin respects your right to complete privacy:</p>
+    <ul>
+     <li>No analytics SDKs, trackers, or telemetry probes are bundled in the binary.</li>
+     <li>No user behavior, usage metrics, device fingerprints, or crash reports are transmitted.</li>
+     <li>No advertising cookies, profiling, or tracking mechanisms are used on the Application or website.</li>
+    </ul>
+   </section>
 
-        <section class="legal-section">
-          <h2>1. Introduction &amp; Architecture</h2>
-          <p>
-            Twin ("the Application") is an open-source Windows desktop client for Google Drive, created by Tijil Das. Twin operates solely as a local tool on your computer. All processing, hashing, chunking, and file synchronization happen directly on your local device.
-          </p>
-        </section>
+   <section class="legal-section">
+    <h2>4. Google API Services User Data Policy</h2>
+    <p>Twin's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p>Specifically, user data obtained through Google Drive scopes is used exclusively to provide user-facing file synchronization and management features and is not used for any other purpose.</p>
+   </section>
 
-        <section class="legal-section">
-          <h2>2. How Your Google Data Is Handled</h2>
-          <p>
-            When you connect Twin to your Google Drive account, the Application interacts directly with Google APIs:
-          </p>
-          <ul>
-            <li><strong>Direct Communication:</strong> All data transmissions occur strictly between your computer and Google's official endpoints (<code>googleapis.com</code>). Twin has no back-end server, relay proxy, or cloud database.</li>
-            <li><strong>OAuth 2.0 PKCE Authentication:</strong> Sign-in uses standard OAuth 2.0 with Proof Key for Code Exchange (PKCE) over a temporary local loopback server. Twin never sees or handles your Google password.</li>
-            <li><strong>Encrypted Local Storage:</strong> OAuth access tokens and refresh tokens are encrypted using Windows Credential Manager (<code>wincred</code>) on your local machine. They are never transmitted to third parties or remote servers.</li>
-            <li><strong>File Content:</strong> Your files, filenames, folder hierarchies, and revision histories are accessed solely to execute the sync operations you configure.</li>
-          </ul>
-        </section>
+   <section class="legal-section">
+    <h2>5. Local Diagnostics &amp; Logging</h2>
+    <p>Any sync diagnostic logs produced by the application are written exclusively to your local storage. You maintain complete control over these log files and may review, inspect, or delete them at any time.</p>
+   </section>
 
-        <section class="legal-section">
-          <h2>3. Zero Telemetry &amp; Zero Tracking</h2>
-          <p>
-            Twin respects your right to complete privacy:
-          </p>
-          <ul>
-            <li>No analytics SDKs, trackers, or telemetry probes are bundled in the binary.</li>
-            <li>No user behavior, usage metrics, device fingerprints, or crash reports are transmitted.</li>
-            <li>No advertising cookies, profiling, or tracking mechanisms are used on the Application or website.</li>
-          </ul>
-        </section>
+   <section class="legal-section">
+    <h2>6. Open Source Transparency &amp; Auditing</h2>
+    <p>Because Twin is distributed under the open-source MIT License, the complete source code is public and verifiable on GitHub. You are free to inspect, audit, and build the software directly from source:</p>
+    <p>Repository: <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer">https://github.com/Tijil-Das/Twin</a></p>
+   </section>
 
-        <section class="legal-section">
-          <h2>4. Google API Services User Data Policy</h2>
-          <p>
-            Twin's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">Google API Services User Data Policy</a>, including the Limited Use requirements.
-          </p>
-          <p>
-            Specifically, user data obtained through Google Drive scopes is used exclusively to provide user-facing file synchronization and management features and is not used for any other purpose.
-          </p>
-        </section>
+   <section class="legal-section">
+    <h2>7. Contact &amp; Questions</h2>
+    <p>If you have questions or concerns regarding this Privacy Policy, you can open an issue or inquiry on our official GitHub repository at <a href="https://github.com/Tijil-Das/Twin/issues" target="_blank" rel="noopener noreferrer">github.com/Tijil-Das/Twin/issues</a>.</p>
+   </section>
+  </div>
+ </div>
+</main>
 
-        <section class="legal-section">
-          <h2>5. Local Diagnostics &amp; Logging</h2>
-          <p>
-            Any sync diagnostic logs produced by the application are written exclusively to your local storage. You maintain complete control over these log files and may review, inspect, or delete them at any time.
-          </p>
-        </section>
+<footer>
+ <div class="container">
+  <span>Twin, lightweight Google Drive sync</span>
+  <nav aria-label="Footer">
+   <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer">GitHub</a>
+   <a href="https://github.com/Tijil-Das/Twin/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+   <a href="privacy.html" aria-current="page">Privacy Policy</a>
+   <a href="terms.html">Terms of Service</a>
+   <a href="https://github.com/Tijil-Das/Twin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+  </nav>
+ </div>
+</footer>
 
-        <section class="legal-section">
-          <h2>6. Open Source Transparency &amp; Auditing</h2>
-          <p>
-            Because Twin is distributed under the open-source MIT License, the complete source code is public and verifiable on GitHub. You are free to inspect, audit, and build the software directly from source:
-          </p>
-          <p>
-            Repository: <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 500;">https://github.com/Tijil-Das/Twin</a>
-          </p>
-        </section>
-
-        <section class="legal-section">
-          <h2>7. Contact &amp; Questions</h2>
-          <p>
-            If you have questions or concerns regarding this Privacy Policy, you can open an issue or inquiry on our official GitHub repository at <a href="https://github.com/Tijil-Das/Twin/issues" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">github.com/Tijil-Das/Twin/issues</a>.
-          </p>
-        </section>
-      </div>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/icon.svg" width="20" height="20" alt="Twin Logo">
-        <span>Twin · Lightweight Google Drive Sync</span>
-      </div>
-
-      <div class="footer-links">
-        <a href="https://github.com/Tijil-Das/Twin" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-        <a href="https://github.com/Tijil-Das/Twin/releases" target="_blank" rel="noopener noreferrer" class="footer-link">Releases</a>
-        <a href="privacy.html" class="footer-link" style="color: #FFFFFF;">Privacy Policy</a>
-        <a href="terms.html" class="footer-link">Terms of Service</a>
-        <a href="https://github.com/Tijil-Das/Twin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="footer-link">MIT License</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
